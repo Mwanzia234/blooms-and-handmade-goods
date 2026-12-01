@@ -29,7 +29,7 @@ function GirlPower() {
         <div className="mx-auto max-w-6xl px-5 py-16">
           <Flower2 className="size-10" />
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold sm:text-5xl">Flowers for the Girl Power Campaign</h1>
-          <p className="mt-4 max-w-2xl text-lg opacity-95">Crochet flowers that never wilt. Every bouquet you buy helps keep girls in school with sanitary kits, mentorship and skills training.</p>
+          <p className="mt-4 max-w-2xl text-lg opacity-95">Crochet flowers that never wilt. 30% of the proceeds from every bouquet goes towards reusable menstrual kits for girls in need.</p>
         </div>
       </section>
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-14 md:grid-cols-3">
