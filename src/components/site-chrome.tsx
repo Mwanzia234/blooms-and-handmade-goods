@@ -4,19 +4,21 @@ export const WHATSAPP = "254724478908";
 export const waLink = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 const nav = [
+  { to: "/", label: "Home" },
   { to: "/shop", label: "Shop" },
   { to: "/girl-power", label: "Girl Power" },
   { to: "/vendor", label: "Become a Vendor" },
+  { to: "/about", label: "About Us" },
 ] as const;
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
         <Link to="/" className="font-script text-3xl font-bold text-primary">Snow Crochet</Link>
-        <nav className="flex gap-1 text-sm font-medium sm:gap-3">
+        <nav className="flex flex-wrap gap-1 text-sm font-medium sm:gap-3">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} className="rounded-full px-3 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground" activeProps={{ className: "bg-secondary text-secondary-foreground" }}>
+            <Link key={n.to} to={n.to} className="rounded-full px-3 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground" activeOptions={{ exact: true }} activeProps={{ className: "bg-secondary text-secondary-foreground" }}>
               {n.label}
             </Link>
           ))}

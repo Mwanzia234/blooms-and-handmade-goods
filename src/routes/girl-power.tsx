@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Flower2, Heart } from "lucide-react";
+import rose from "../assets/crochet_rose.jpg.asset.json";
 import { waLink } from "../components/site-chrome";
 
 export const Route = createFileRoute("/girl-power")({
@@ -26,10 +27,13 @@ function GirlPower() {
   return (
     <div>
       <section className="bg-eco text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-5 py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1fr_320px]">
+          <div>
           <Flower2 className="size-10" />
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold sm:text-5xl">Flowers for the Girl Power Campaign</h1>
           <p className="mt-4 max-w-2xl text-lg opacity-95">Crochet flowers that never wilt. 30% of the proceeds from every bouquet goes towards reusable menstrual kits for girls in need.</p>
+          </div>
+          <img src={rose.url} alt="Handmade red crochet rose" fetchPriority="high" width={320} height={427} className="w-full rounded-3xl object-cover shadow-cute" />
         </div>
       </section>
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-14 md:grid-cols-3">

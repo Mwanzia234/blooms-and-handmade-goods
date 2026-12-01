@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
+import beanie from "../assets/cloud_beanie.jpg.asset.json";
+import bag from "../assets/peach_bag.jpg.asset.json";
+import hat from "../assets/bucket_hat.jpg.asset.json";
+import balaclava from "../assets/horned_balaclava.jpg.asset.json";
 import { waLink } from "../components/site-chrome";
 
 export const Route = createFileRoute("/shop")({
@@ -17,12 +21,10 @@ export const Route = createFileRoute("/shop")({
 });
 
 const products = [
-  { name: "Cosy Cream Scarf", price: 1800, maker: "Amani W." },
-  { name: "Market Tote Bag", price: 2200, maker: "Grace A." },
-  { name: "Bunny Amigurumi", price: 1200, maker: "Faith N." },
-  { name: "Baby Beanie Set", price: 1500, maker: "Mercy K." },
-  { name: "Boho Table Mat", price: 900, maker: "Amani W." },
-  { name: "Chunky Throw Blanket", price: 5500, maker: "Grace A." },
+  { name: "Cloud Beanie", price: 1500, img: beanie.url },
+  { name: "Peach Moon Bag", price: 2200, img: bag.url },
+  { name: "Two-Tone Bucket Hat", price: 1800, img: hat.url },
+  { name: "Horned Balaclava", price: 2000, img: balaclava.url },
 ];
 
 function Shop() {
@@ -31,13 +33,12 @@ function Shop() {
       <p className="font-script text-2xl text-accent">Made by hand, with purpose</p>
       <h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">Shop Handmade Products</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">Every piece is crocheted from recycled yarn by our artisans. Tap a product to order on WhatsApp.</p>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((p, i) => (
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {products.map((p) => (
           <article key={p.name} className="overflow-hidden rounded-3xl border border-border bg-card shadow-cute">
-            <div className={`aspect-[4/3] ${i % 2 ? "bg-eco" : "bg-cute"} opacity-80`} />
+            <img src={p.img} alt={p.name} loading="lazy" width={600} height={600} className="aspect-square w-full object-cover" />
             <div className="p-5">
               <h2 className="font-display text-xl font-semibold">{p.name}</h2>
-              <p className="text-sm text-muted-foreground">by {p.maker}</p>
               <div className="mt-4 flex items-center justify-between">
                 <span className="text-lg font-semibold text-primary">KES {p.price.toLocaleString()}</span>
                 <a href={waLink(`Hi Snow Crochet! I'd like to order the ${p.name} (KES ${p.price}).`)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
