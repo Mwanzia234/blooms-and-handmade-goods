@@ -1,5 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { ShoppingCart } from "lucide-react";
 import logo from "../assets/snow_crochet_logo.jpg.asset.json";
+import { useCart } from "./cart-context";
+import { Button } from "./ui/button";
 
 export const WHATSAPP = "254724478908";
 export const waLink = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
@@ -13,6 +16,7 @@ const nav = [
 ] as const;
 
 export function SiteHeader() {
+  const { itemCount } = useCart();
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
@@ -20,6 +24,7 @@ export function SiteHeader() {
           <img src={logo.url} alt="Snow Crochet logo" width={56} height={56} fetchPriority="high" className="size-14 rounded-full shadow-cute" />
           Snow Crochet
         </Link>
+        <div className="flex flex-wrap items-center justify-end gap-2">
         <nav className="flex flex-wrap gap-1 text-sm font-medium sm:gap-3">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="rounded-full px-3 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground" activeOptions={{ exact: true }} activeProps={{ className: "bg-secondary text-secondary-foreground" }}>
@@ -27,6 +32,13 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <Button asChild variant="outline" size="icon" className="relative" aria-label={`Open cart, ${itemCount} items`} title="Shopping cart">
+          <Link to="/checkout">
+            <ShoppingCart aria-hidden="true" />
+            {itemCount > 0 && <span className="absolute -right-2 -top-2 grid size-5 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{itemCount}</span>}
+          </Link>
+        </Button>
+        </div>
       </div>
     </header>
   );

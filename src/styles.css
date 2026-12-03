@@ -63,6 +63,11 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-leaf: var(--leaf);
+  --color-campaign-bg: var(--campaign-bg);
+  --color-campaign-ink: var(--campaign-ink);
+  --color-campaign-muted: var(--campaign-muted);
+  --color-campaign-accent: var(--campaign-accent);
+  --color-campaign-panel: var(--campaign-panel);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-script: "Dancing Script", cursive;
@@ -98,6 +103,13 @@
   --input: oklch(0.929 0.035 340.3);
   --ring: oklch(0.619 0.200 305.2);
   --leaf: oklch(0.681 0.160 149.9);
+  --campaign-bg: oklch(0.955 0.035 18);
+  --campaign-bg-deep: oklch(0.920 0.055 355);
+  --campaign-dot: oklch(0.875 0.045 355);
+  --campaign-ink: oklch(0.260 0.028 26);
+  --campaign-muted: oklch(0.475 0.018 27);
+  --campaign-accent: oklch(0.505 0.205 350);
+  --campaign-panel: oklch(0.995 0.009 20);
   --chart-1: oklch(0.700 0.180 350.0);
   --chart-2: oklch(0.619 0.200 305.2);
   --chart-3: oklch(0.681 0.160 149.9);
@@ -132,3 +144,10 @@
 @utility bg-soft { background-image: var(--gradient-soft); }
 @utility bg-eco { background-image: var(--gradient-eco); }
 @utility shadow-cute { box-shadow: var(--shadow-cute); }
+@utility bg-campaign-pattern {
+  background-color: var(--campaign-bg);
+  background-image: radial-gradient(circle, var(--campaign-dot) 0.75px, transparent 0.8px),
+    linear-gradient(115deg, var(--campaign-bg), var(--campaign-bg-deep));
+  background-position: 0 0, center;
+  background-size: 14px 14px, cover;
+}
