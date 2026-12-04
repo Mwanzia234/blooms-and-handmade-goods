@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Orders and vendor applications go via WhatsApp links; no backend yet (keeps site simple).
+- The shopping cart is stored in the visitor's browser and checkout is handed off to WhatsApp with manual M-PESA Till instructions until a payment connection is approved; this avoids claiming an unverified payment or order.

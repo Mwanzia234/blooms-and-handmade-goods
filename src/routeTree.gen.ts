@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as GirlPowerRouteImport } from './routes/girl-power'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as VendorRouteImport } from './routes/vendor'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GirlPowerRoute = GirlPowerRouteImport.update({
@@ -44,6 +50,7 @@ const VendorRoute = VendorRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/checkout': typeof CheckoutRoute
   '/girl-power': typeof GirlPowerRoute
   '/shop': typeof ShopRoute
   '/vendor': typeof VendorRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/checkout': typeof CheckoutRoute
   '/girl-power': typeof GirlPowerRoute
   '/shop': typeof ShopRoute
   '/vendor': typeof VendorRoute
@@ -59,21 +67,30 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/checkout': typeof CheckoutRoute
   '/girl-power': typeof GirlPowerRoute
   '/shop': typeof ShopRoute
   '/vendor': typeof VendorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/girl-power' | '/shop' | '/vendor'
+  fullPaths: '/' | '/about' | '/checkout' | '/girl-power' | '/shop' | '/vendor'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/girl-power' | '/shop' | '/vendor'
-  id: '__root__' | '/' | '/about' | '/girl-power' | '/shop' | '/vendor'
+  to: '/' | '/about' | '/checkout' | '/girl-power' | '/shop' | '/vendor'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/checkout'
+    | '/girl-power'
+    | '/shop'
+    | '/vendor'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CheckoutRoute: typeof CheckoutRoute
   GirlPowerRoute: typeof GirlPowerRoute
   ShopRoute: typeof ShopRoute
   VendorRoute: typeof VendorRoute
@@ -93,6 +110,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/girl-power': {
@@ -122,6 +146,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CheckoutRoute: CheckoutRoute,
   GirlPowerRoute: GirlPowerRoute,
   ShopRoute: ShopRoute,
   VendorRoute: VendorRoute,
