@@ -24,13 +24,21 @@ type CartValue = {
 
 const CartContext = createContext<CartValue | null>(null);
 const STORAGE_KEY = "snow-crochet-cart-v1";
+const SELF_HOSTED_IMAGES = new Set([
+  "bucket_hat.jpg",
+  "cloud_beanie.jpg",
+  "crochet_rose.jpg",
+  "horned_balaclava.jpg",
+  "peach_bag.jpg",
+  "snow_crochet_logo.jpg",
+]);
 
 function parseCart(value: string | null): CartItem[] {
   if (!value) return [];
   try {
     const parsed: unknown = JSON.parse(value);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((entry: unknown): entry is CartItem => {
+    const valid = parsed.filter((entry: unknown): entry is CartItem => {
       if (!entry || typeof entry !== "object") return false;
       const row = entry as Record<string, unknown>;
       return (
@@ -45,6 +53,15 @@ function parseCart(value: string | null): CartItem[] {
         (row["kind"] === "product" || row["kind"] === "flower" || row["kind"] === "donation") &&
         (row["image"] === undefined || typeof row["image"] === "string")
       );
+    });
+    return valid.map((entry) => {
+      if (!entry.image) return entry;
+      const filename = entry.image.split("/").at(-1);
+      if (!filename || !SELF_HOSTED_IMAGES.has(filename)) {
+        const { image: _image, ...itemWithoutImage } = entry;
+        return itemWithoutImage;
+      }
+      return { ...entry, image: `/images/${filename}` };
     });
   } catch {
     return [];

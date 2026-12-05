@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowDown, Flower2, Heart, ShoppingCart } from "lucide-react";
-import rose from "../assets/crochet_rose.jpg.asset.json";
 import { useCart } from "../components/cart-context";
 import { Button } from "../components/ui/button";
 import { CAMPAIGN_SHARE_PER_FLOWER_KES, FLOWER_PRICE_KES, GIRL_TARGET, PILOT_FLOWER_TARGET, campaignContributionForFlowers } from "../lib/campaign";
+
+const rose = "/images/crochet_rose.jpg";
 
 export const Route = createFileRoute("/girl-power")({
   head: () => ({
@@ -31,7 +32,7 @@ function CampaignPage() {
   const [donation, setDonation] = useState("500");
   const addFlowers = (quantity: number) => {
     for (let index = 0; index < quantity; index += 1) {
-      addItem({ id: "girl-power-flower", name: "Girl Power crochet flower", unitPrice: FLOWER_PRICE_KES, kind: "flower", image: rose.url });
+      addItem({ id: "girl-power-flower", name: "Girl Power crochet flower", unitPrice: FLOWER_PRICE_KES, kind: "flower", image: rose });
     }
   };
 
@@ -72,7 +73,7 @@ function CampaignPage() {
         </div>
 
         <figure className="relative mx-auto w-full max-w-[500px]">
-          <img src={rose.url} alt="Handmade pink crochet rose held in a hand" fetchPriority="high" width={700} height={900} className="aspect-[3/4] w-full rounded-3xl object-cover shadow-cute" />
+          <img src={rose} alt="Handmade pink crochet rose held in a hand" fetchPriority="high" width={700} height={900} className="aspect-[3/4] w-full rounded-3xl object-cover shadow-cute" />
           <figcaption className="absolute bottom-4 right-4 rounded-full bg-campaign-panel px-4 py-2 text-xs font-semibold uppercase text-campaign-accent">Handmade in Kenya</figcaption>
         </figure>
       </section>

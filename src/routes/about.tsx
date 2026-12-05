@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import balaclava from "../assets/horned_balaclava.jpg.asset.json";
-import hat from "../assets/bucket_hat.jpg.asset.json";
+
+const balaclava = "/images/horned_balaclava.jpg";
+const hat = "/images/bucket_hat.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -32,8 +33,8 @@ function About() {
         </div>
       </section>
       <section className="mx-auto grid max-w-4xl gap-6 px-5 pb-20 sm:grid-cols-2">
-        <img src={hat.url} alt="Two-tone crochet bucket hat" loading="lazy" width={600} height={600} className="aspect-square w-full rounded-3xl object-cover shadow-cute" />
-        <img src={balaclava.url} alt="Black crochet balaclava with horns" loading="lazy" width={600} height={600} className="aspect-square w-full rounded-3xl object-cover shadow-cute" />
+        <img src={hat} alt="Two-tone crochet bucket hat" loading="lazy" width={600} height={600} className="aspect-square w-full rounded-3xl object-cover shadow-cute" />
+        <img src={balaclava} alt="Black crochet balaclava with horns" loading="lazy" width={600} height={600} className="aspect-square w-full rounded-3xl object-cover shadow-cute" />
       </section>
     </div>
   );

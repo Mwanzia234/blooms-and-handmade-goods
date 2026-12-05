@@ -1,9 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
-import beanie from "../assets/cloud_beanie.jpg.asset.json";
-import bag from "../assets/peach_bag.jpg.asset.json";
-import hat from "../assets/bucket_hat.jpg.asset.json";
-import balaclava from "../assets/horned_balaclava.jpg.asset.json";
 import { useCart } from "../components/cart-context";
 import { Button } from "../components/ui/button";
 import { recycledMaterialPrice } from "../lib/campaign";
@@ -23,10 +19,10 @@ export const Route = createFileRoute("/shop")({
 });
 
 const products = [
-  { name: "Cloud Beanie", price: 1500, img: beanie.url },
-  { name: "Peach Moon Bag", price: 2200, img: bag.url },
-  { name: "Two-Tone Bucket Hat", price: 1800, img: hat.url },
-  { name: "Horned Balaclava", price: 2000, img: balaclava.url },
+  { name: "Cloud Beanie", price: 1500, img: "/images/cloud_beanie.jpg" },
+  { name: "Peach Moon Bag", price: 2200, img: "/images/peach_bag.jpg" },
+  { name: "Two-Tone Bucket Hat", price: 1800, img: "/images/bucket_hat.jpg" },
+  { name: "Horned Balaclava", price: 2000, img: "/images/horned_balaclava.jpg" },
 ];
 
 function Shop() {

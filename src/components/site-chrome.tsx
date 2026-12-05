@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ShoppingCart } from "lucide-react";
-import logo from "../assets/snow_crochet_logo.jpg.asset.json";
 import { useCart } from "./cart-context";
 import { Button } from "./ui/button";
 
@@ -21,7 +20,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
         <Link to="/" className="flex items-center gap-3 font-script text-3xl font-bold text-primary">
-          <img src={logo.url} alt="Snow Crochet logo" width={56} height={56} fetchPriority="high" className="size-14 rounded-full shadow-cute" />
+          <img src="/images/snow_crochet_logo.jpg" alt="Snow Crochet logo" width={56} height={56} fetchPriority="high" className="size-14 rounded-full shadow-cute" />
           Snow Crochet
         </Link>
         <div className="flex flex-wrap items-center justify-end gap-2">

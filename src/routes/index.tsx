@@ -1,7 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import beanie from "../assets/cloud_beanie.jpg.asset.json";
-import rose from "../assets/crochet_rose.jpg.asset.json";
-import bag from "../assets/peach_bag.jpg.asset.json";
 import { ShoppingBag, Flower2, Store, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -19,9 +16,9 @@ export const Route = createFileRoute("/")({
 });
 
 const options = [
-  { to: "/shop", icon: ShoppingBag, title: "Shop Handmade Products", text: "Scarves, bags, toys and décor crocheted by hand from recycled textiles.", bg: "bg-cute", img: beanie.url, alt: "Black crochet beanie with red cloud" },
-  { to: "/girl-power", icon: Flower2, title: "Flowers for Girl Power Campaign", text: "Buy a forever crochet bouquet — every stem supports girls in our community.", bg: "bg-eco", img: rose.url, alt: "Handmade red crochet rose" },
-  { to: "/vendor", icon: Store, title: "Become a Vendor", text: "Sell your handmade work with us and grow your income as an artisan.", bg: "bg-cute", img: bag.url, alt: "Peach crochet handbag" },
+  { to: "/shop", icon: ShoppingBag, title: "Shop Handmade Products", text: "Scarves, bags, toys and décor crocheted by hand from recycled textiles.", bg: "bg-cute", img: "/images/cloud_beanie.jpg", alt: "Black crochet beanie with red cloud" },
+  { to: "/girl-power", icon: Flower2, title: "Flowers for Girl Power Campaign", text: "Buy a forever crochet bouquet — every stem supports girls in our community.", bg: "bg-eco", img: "/images/crochet_rose.jpg", alt: "Handmade red crochet rose" },
+  { to: "/vendor", icon: Store, title: "Become a Vendor", text: "Sell your handmade work with us and grow your income as an artisan.", bg: "bg-cute", img: "/images/peach_bag.jpg", alt: "Peach crochet handbag" },
 ] as const;
 
 function Index() {

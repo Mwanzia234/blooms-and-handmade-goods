@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - The shopping cart is stored in the visitor's browser and checkout is handed off to WhatsApp with manual M-PESA Till instructions until a payment connection is approved; this avoids claiming an unverified payment or order.
+- App photos use local public image paths so they work on both Lovable hosting and external hosts such as Vercel.
